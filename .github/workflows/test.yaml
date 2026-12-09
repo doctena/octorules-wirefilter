@@ -30,7 +30,7 @@ jobs:
         env:
           CI_CONFIG_REF: ci-config/v1
         run: |
-          url="https://raw.githubusercontent.com/doctena-org/octorules/${CI_CONFIG_REF}/.ci-config.json"
+          url="https://raw.githubusercontent.com/doctena/octorules/${CI_CONFIG_REF}/.ci-config.json"
           if curl -fsSL --retry 3 --retry-all-errors --max-time 20 -o fetched.json "$url" \
              && python3 -c "import json; json.load(open('fetched.json'))"; then
             echo "Using ${CI_CONFIG_REF} .ci-config.json from octorules"

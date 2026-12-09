@@ -1,6 +1,6 @@
 # octorules-wirefilter
 
-Rust FFI bindings for Cloudflare's [wirefilter](https://github.com/cloudflare/wirefilter) expression parser, exposed to Python via [PyO3](https://pyo3.rs/). [`octorules-cloudflare`](https://github.com/doctena-org/octorules-cloudflare) depends on this package to parse and type-check rule expressions — both the HTTP scheme and the Magic Transit / Layer-4 (`magic_firewall`) scheme — instead of regex heuristics.
+Rust FFI bindings for Cloudflare's [wirefilter](https://github.com/cloudflare/wirefilter) expression parser, exposed to Python via [PyO3](https://pyo3.rs/). [`octorules-cloudflare`](https://github.com/doctena/octorules-cloudflare) depends on this package to parse and type-check rule expressions — both the HTTP scheme and the Magic Transit / Layer-4 (`magic_firewall`) scheme — instead of regex heuristics.
 
 ## Installation
 
@@ -42,7 +42,7 @@ Two wirefilter schemes are built at startup and cached:
 - **Named list support** — expressions like `ip.src in $my_list` parse
   without error. `AlwaysList` is registered for Int, Ip, and Bytes types
   so any `$name` reference is accepted. Actual list validation (existence,
-  type compatibility) is handled by the Python linter ([CF102](https://github.com/doctena-org/octorules-cloudflare/blob/main/docs/lint/README.md): unresolved list reference, [CF104](https://github.com/doctena-org/octorules-cloudflare/blob/main/docs/lint/README.md): field type incompatible with list kind).
+  type compatibility) is handled by the Python linter ([CF102](https://github.com/doctena/octorules-cloudflare/blob/main/docs/lint/README.md): unresolved list reference, [CF104](https://github.com/doctena/octorules-cloudflare/blob/main/docs/lint/README.md): field type incompatible with list kind).
 - **Wildcard limit** — `ParserSettings` enforces a maximum of 10 `*`
   metacharacters per wildcard pattern to prevent catastrophic backtracking.
 
