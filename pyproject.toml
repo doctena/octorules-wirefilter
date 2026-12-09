@@ -30,9 +30,9 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/doctena-org/octorules-wirefilter"
-Repository = "https://github.com/doctena-org/octorules-wirefilter"
-Issues = "https://github.com/doctena-org/octorules-wirefilter/issues"
+Homepage = "https://github.com/doctena/octorules-wirefilter"
+Repository = "https://github.com/doctena/octorules-wirefilter"
+Issues = "https://github.com/doctena/octorules-wirefilter/issues"
 
 [project.optional-dependencies]
 dev = ["pytest>=7.0", "pre-commit>=3.5", "build"]
